@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Enter CAPTCHA</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #ffffff;
+            padding: 40px;
+        }
+        .box {
+            max-width: 400px;
+            margin: auto;
+        }
+        label {
+            font-size: 15px;
+        }
+        input {
+            width: 100%;
+            padding: 8px;
+            margin-top: 6px;
+            font-size: 16px;
+        }
+        .captcha-row {
+            margin-top: 15px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .captcha {
+            background: #0b2a78;
+            color: white;
+            padding: 8px 15px;
+            font-weight: bold;
+            letter-spacing: 2px;
+            font-size: 18px;
+            user-select: none;
+        }
+        button {
+            margin-top: 20px;
+            padding: 10px;
+            width: 100%;
+            background: #1a73e8;
+            color: white;
+            border: none;
+            font-size: 16px;
+            cursor: pointer;
+        }
+        button:hover {
+            background: #0f5bd7;
+        }
+    </style>
+</head>
+
+<body>
+<div class="box">
+    <label>Enter CAPTCHA <span style="color:green">(case sensitive)</span> :</label>
+    <input type="text" id="userCaptcha">
+
+    <div class="captcha-row">
+        <div class="captcha" id="captchaText"></div>
+        <button onclick="generateCaptcha()">↻</button>
+    </div>
+
+    <button onclick="checkCaptcha()">Submit</button>
+</div>
+
+<script>
+let captcha = "";
+
+function generateCaptcha() {
+    const chars = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789";
+    captcha = "";
+    for (let i = 0; i < 6; i++) {
+        captcha += chars.charAt(Math.floor(Math.random() * chars.length));
+    }
+    document.getElementById("captchaText").innerText = captcha;
+}
+
+function checkCaptcha() {
+    const input = document.getElementById("userCaptcha").value;
+    if (input === captcha) {
+        window.location.href = "result.html";
+    } else {
+        alert("Incorrect CAPTCHA. Try again.");
+        generateCaptcha();
+    }
+}
+
+generateCaptcha();
+</script>
+</body>
+</html>
